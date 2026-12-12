@@ -19,6 +19,8 @@ O log registrou `GET /` com resposta `200`.
 O comando `sudo ss -tulpn` mostrou o Python escutando em
 `127.0.0.1:8080`.
 
+![Python escutando localmente em 127.0.0.1:8080](imagens/01-listener-local.png)
+
 ## Conclusão
 O serviço respondeu dentro da própria VM. Como escutava em `127.0.0.1`,
 ainda não estava disponível pela interface de rede para outros computadores.
