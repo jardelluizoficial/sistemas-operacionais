@@ -1,6 +1,6 @@
 # Diagnóstico de falha de DNS no Windows
 
-[← Laboratórios Práticos de Suporte](../README.md) · [Active Directory](../active-directory/README.md) · [Perfil](https://github.com/jardelluizoficial)
+[← Sistemas operacionais](../../../README.md) · [Active Directory](../../active-directory/README.md) · [Perfil](https://github.com/jardelluizoficial)
 
 **Conectividade por IP preservada, consulta DNS sem resposta e correção no cliente.**
 
@@ -19,7 +19,7 @@ O DNS traduz nomes em endereços IP. Nesta prática, o cliente continuou alcanç
 <a id="ambiente"></a>
 ## Ambiente
 
-O exercício aproveita o cenário do [laboratório de Active Directory e Windows](../active-directory/README.md), com o servidor previamente configurado.
+O exercício aproveita o cenário do [laboratório de Active Directory e Windows](../../active-directory/README.md), com o servidor previamente configurado.
 
 | Item | Configuração usada |
 | --- | --- |
@@ -174,4 +174,4 @@ O [registro de atendimento simulado](CHAMADO.md) reúne sintoma, diagnóstico, a
 
 ---
 
-[← Voltar aos laboratórios](../README.md) · [Laboratório de Active Directory](../active-directory/README.md) · [Perfil](https://github.com/jardelluizoficial)
+[← Voltar aos laboratórios](../../../README.md) · [Laboratório de Active Directory](../../active-directory/README.md) · [Perfil](https://github.com/jardelluizoficial)

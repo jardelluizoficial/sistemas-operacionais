@@ -1,6 +1,6 @@
 # Active Directory e Windows — prática de suporte
 
-[← Laboratórios Práticos de Suporte](../README.md) · [Perfil](https://github.com/jardelluizoficial) · [Prática de DNS](../diagnostico-dns/README.md)
+[← Sistemas operacionais](../../README.md) · [Perfil](https://github.com/jardelluizoficial) · [Prática de DNS](../laboratorios-de-redes/diagnostico-dns/README.md)
 
 Prática de suporte de TI em máquinas virtuais, com foco em Active Directory, contas de usuário, permissões de acesso, compartilhamentos e políticas de grupo.
 
@@ -219,4 +219,4 @@ A falha foi provocada intencionalmente na sessão da Ana, removendo o mapeamento
 
 ---
 
-[← Voltar aos laboratórios de suporte](../README.md) · [Ver laboratórios de redes](https://github.com/jardelluizoficial/cisco-networking-labs)
+[← Voltar aos laboratórios](../../README.md) · [Ver laboratórios de redes](../laboratorios-de-redes/)

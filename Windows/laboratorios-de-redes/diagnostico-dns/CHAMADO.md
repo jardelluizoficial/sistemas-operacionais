@@ -1,6 +1,6 @@
 # Registro de atendimento — falha de DNS
 
-[← Passo a passo e evidências](README.md) · [Todos os laboratórios](../README.md)
+[← Passo a passo e evidências](README.md) · [Todos os laboratórios](../../../README.md)
 
 **Registro didático de um incidente provocado no laboratório.** Não representa atendimento profissional nem chamado aberto em uma ferramenta ITSM.
 

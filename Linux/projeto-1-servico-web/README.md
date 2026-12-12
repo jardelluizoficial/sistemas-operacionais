@@ -29,5 +29,3 @@ Testar acesso pela rede local e configurar o UFW com uma regra restrita.
 ## Segurança
 Este servidor Python é somente para laboratório, não para produção.
 Não registrar senhas, chaves ou tokens.
-
-**Por enquanto, esse é o registro completo do que fizemos.** Os prints vêm quando repetirmos os testes, para capturar as saídas com a documentação já organizada.
