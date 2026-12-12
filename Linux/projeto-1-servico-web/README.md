@@ -29,3 +29,7 @@ Testar acesso pela rede local e configurar o UFW com uma regra restrita.
 ## Segurança
 Este servidor Python é somente para laboratório, não para produção.
 Não registrar senhas, chaves ou tokens.
+
+---
+
+[← Voltar a Linux](../) · [← Voltar ao Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
