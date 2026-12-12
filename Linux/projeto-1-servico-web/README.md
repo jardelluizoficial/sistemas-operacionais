@@ -1,6 +1,6 @@
 # Projeto 1 — Serviço web em Linux
 
-[← Linux](../) · [Acesso pela rede](#rede) · [Incidente e recuperação](#falha) · [Evidências](#evidencias)
+[← Linux](../) · [Acesso pela rede](#rede) · [Ver o teste de queda](#falha) · [7 capturas](imagens/)
 
 **Como descobrir por que uma página parou de responder?** Publiquei um `index.html` em uma VM Ubuntu, acessei a página pelo Windows e interrompi o processo Python de propósito. A regra do firewall continuou ativa, mas a porta ficou sem um processo em escuta.
 
@@ -37,16 +37,11 @@ Usei **Ubuntu Server 26.04.1 LTS** no VirtualBox e **Python 3.14.4**. Antes de a
 
 O UFW estava inativo. Antes de ativá-lo, permiti SSH a partir de `192.168.15.0/24` e defini a política padrão de negar conexões de entrada. Abri outra sessão SSH para confirmar que o acesso administrativo continuava funcionando.
 
-<details>
-<summary>Ver a configuração inicial do UFW e o exercício de permissões</summary>
-
 Com `sudo ufw status verbose`, confirmei que o UFW estava ativo. Nesse momento, a única entrada permitida era `22/tcp` para toda a sub-rede local, inclusive outros computadores além do meu.
 
 ![UFW ativo com política de entrada deny e exceção para SSH pela rede local](imagens/02-ufw-antes-da-rede.png)
 
 Também adicionei `cloudadmin` ao grupo `sudo`. O comando `sudo whoami` retornou `root`. Em um arquivo de teste separado do site, usei `chmod 640` e conferi o resultado com `ls -l`. Em `-rw-r-----`, o dono pode ler e escrever, o grupo pode ler e os demais usuários ficam sem acesso.
-
-</details>
 
 ## 2. Teste local
 
@@ -92,19 +87,20 @@ Invoke-WebRequest -UseBasicParsing -Uri http://192.168.15.5:8080/
 | A conexão chegou à porta? | `TcpTestSucceeded: True` | O Windows conseguiu estabelecer uma conexão TCP com a VM. |
 | O serviço entregou a página esperada? | `StatusCode: 200` e `<title>CloudOps Lab</title>` | O servidor respondeu em HTTP e entregou o HTML do laboratório. |
 
-<details>
-<summary>Ver a conexão TCP e a resposta completa no PowerShell</summary>
-
 ![PowerShell mostra a origem 192.168.15.3, o destino 192.168.15.5, a porta 8080 e o HTML recebido](imagens/03-acesso-rede.png)
 
 Alguns acentos aparecem incorretos na saída do PowerShell. O código 200 confirma o sucesso da requisição, mas não garante a exibição correta dos caracteres.
 
-</details>
-
 <a id="falha"></a>
-## 4. Incidente simulado e recuperação
+## 4. Teste de queda e recuperação do servidor HTTP
 
-### Sintoma
+**A VM continuou ligada. O que parou foi o servidor HTTP.** A sessão SSH permaneceu disponível para investigar o problema pelo terminal.
+
+| Antes da queda | Durante a falha | Depois do reinício |
+| --- | --- | --- |
+| [Windows recebeu o HTML](imagens/03-acesso-rede.png) | [Porta sem escuta e erro 7](imagens/04-servico-indisponivel.png) | [Ubuntu recebeu HTTP 200](imagens/06-validacao-http.png) |
+
+### 4.1 · Interrupção do processo
 
 Interrompi o Python com `Ctrl+C` e mantive as regras do UFW. Na própria VM, consultei a porta e repeti a requisição pelo endereço de rede.
 
@@ -115,11 +111,15 @@ curl --fail --silent --show-error --connect-timeout 3 http://192.168.15.5:8080/
 
 ![O ss retorna apenas o cabeçalho e o curl informa que não conseguiu conectar](imagens/04-servico-indisponivel.png)
 
-### Diagnóstico
+```text
+curl: (7) Failed to connect to 192.168.15.5 port 8080 after 0 ms: Could not connect to server
+```
+
+### 4.2 · Como identifiquei a causa
 
 O `curl` retornou `Could not connect to server`. Sozinha, essa mensagem não identifica a causa. O `ss` trouxe a evidência decisiva ao retornar apenas o cabeçalho, sem processo em escuta na porta 8080. Como eu havia encerrado o Python, a correção era iniciar o serviço novamente.
 
-### Recuperação
+### 4.3 · Reinício e validação
 
 No terminal do servidor, voltei à pasta do site e executei o mesmo comando usado para o acesso pela rede.
 
@@ -134,25 +134,33 @@ Em outra sessão do Ubuntu, solicitei apenas os cabeçalhos da resposta com `-I`
 curl -I http://192.168.15.5:8080/
 ```
 
-| Servidor Python | Cliente curl na VM |
-| --- | --- |
-| ![Servidor reiniciado e registro de HEAD com código 200](imagens/05-reinicio-python.png) | ![Resposta HTTP 200 com Content-Type text/html e Content-Length 208](imagens/06-validacao-http.png) |
+**Terminal 1 — O Python voltou a escutar em `192.168.15.5:8080`**
+
+![Servidor reiniciado e registro da requisição HEAD](imagens/05-reinicio-python.png)
+
+**Terminal 2 — O Ubuntu recebeu `HTTP/1.0 200 OK`**
+
+![Resposta do curl após o reinício do processo Python](imagens/06-validacao-http.png)
 
 Às **18:13:07 GMT**, o servidor registrou `HEAD / HTTP/1.1` com código `200`. O cliente recebeu `HTTP/1.0 200 OK`, `Content-Type: text/html` e `Content-Length: 208`. O método `HEAD` consulta os cabeçalhos sem baixar o corpo da página.
 
-**Resultado:** confirmei a recuperação HTTP na VM. O teste remoto do Windows foi feito antes da interrupção. Para confirmar também o caminho completo após o reinício, faltaria repetir os dois comandos do PowerShell.
+**Resultado.** Confirmei a recuperação HTTP na VM. O teste remoto do Windows foi feito antes da interrupção. Para confirmar também o caminho completo após o reinício, faltaria repetir os dois comandos do PowerShell.
 
 <a id="evidencias"></a>
 ## 5. Conferência final
-
-<details>
-<summary>Ver o processo Python, as duas regras do UFW e o registro do Git</summary>
 
 ![Conferência do socket em 192.168.15.5:8080, das regras do UFW e da branch de evidências](imagens/07-estado-final.png)
 
 Na saída de `sudo ss -tulpn`, o Python aparece em `192.168.15.5:8080`. O comando `sudo ufw status numbered` mostra as portas `22/tcp` e `8080/tcp` permitidas para `192.168.15.0/24`. A captura também registra o envio das primeiras evidências na branch `docs/projeto-1-evidencias` do [PR original](https://github.com/jardelluizoficial/sistemas-operacionais/pull/1).
 
-</details>
+## Como eu investigaria uma nova falha
+
+| Observação | Próxima verificação |
+| --- | --- |
+| A porta 8080 não aparece no `ss` | Conferir se o processo iniciou e se está usando a porta esperada. |
+| O Python escuta apenas em `127.0.0.1` | Conferir o endereço definido em `--bind`. |
+| A VM responde pelo IP de rede, mas o TCP falha no Windows | Conferir IP de destino, rota, origem do cliente e regras do UFW. |
+| O TCP conecta, mas a página esperada não aparece | Examinar o código HTTP, o log do Python e a pasta que contém o `index.html`. |
 
 ## O que aprendi
 
