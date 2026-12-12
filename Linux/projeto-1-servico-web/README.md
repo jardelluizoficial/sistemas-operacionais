@@ -28,6 +28,26 @@ ainda não estava disponível pela interface de rede para outros computadores.
 ## Próxima etapa
 Testar acesso pela rede local e configurar o UFW com uma regra restrita.
 
+## Etapa 2 — Acesso pela rede
+
+O serviço passou de `127.0.0.1:8080` para o endereço IPv4 da VM:
+`192.168.15.5:8080`.
+
+O UFW passou a permitir TCP/8080 somente da sub-rede local
+`192.168.15.0/24`.
+
+O teste do PowerShell confirmou:
+
+- `TcpTestSucceeded: True`
+- `StatusCode: 200`
+
+![Acesso ao serviço pela rede local](imagens/03-acesso-rede.png)
+
+### Conclusão
+O teste confirmou conectividade TCP e uma resposta HTTP válida pela rede
+local. Isso separou o funcionamento da aplicação do caminho de rede e do
+firewall.
+
 ## Segurança
 Este servidor Python é somente para laboratório, não para produção.
 Não registrar senhas, chaves ou tokens.
