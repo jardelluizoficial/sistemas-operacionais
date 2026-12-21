@@ -1,6 +1,8 @@
 # Projeto 1 — Serviço web em Linux
 
-[← Linux](../) · [Acesso pela rede](#rede) · [Ver o teste de queda](#falha) · [7 capturas](imagens/)
+[← Voltar para Linux](../) · [Sistemas Operacionais](../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
+
+[Acesso pela rede](#rede) · [Ver o teste de queda](#falha) · [7 capturas](imagens/)
 
 **Como descobrir por que uma página parou de responder?** Publiquei um `index.html` em uma VM Ubuntu, acessei a página pelo Windows e interrompi o processo Python de propósito. A regra do firewall continuou ativa, mas a porta ficou sem um processo em escuta.
 
@@ -170,4 +172,4 @@ Uma regra de firewall pode permitir uma conexão mesmo quando não existe aplica
 
 ---
 
-[← Voltar a Linux](../) · [Sistemas Operacionais](../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
+[← Voltar para Linux](../) · [Sistemas Operacionais](../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial) · [↑ Topo](#projeto-1--serviço-web-em-linux)

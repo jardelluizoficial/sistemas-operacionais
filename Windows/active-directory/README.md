@@ -1,6 +1,8 @@
 # Active Directory e Windows — prática de suporte
 
-[← Sistemas operacionais](../../README.md) · [← Voltar ao Perfil de Jardel Luiz](https://github.com/jardelluizoficial) · [Prática de DNS](../laboratorios-de-redes/diagnostico-dns/README.md)
+[← Voltar para Windows](../) · [Sistemas Operacionais](../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
+
+[Prática de DNS](../laboratorios-de-redes/diagnostico-dns/)
 
 Prática de suporte de TI em máquinas virtuais, com foco em Active Directory, contas de usuário, permissões de acesso, compartilhamentos e políticas de grupo.
 
@@ -219,4 +221,6 @@ A falha foi provocada intencionalmente na sessão da Ana, removendo o mapeamento
 
 ---
 
-[← Voltar a Windows](../) · [Ver laboratórios de redes](../laboratorios-de-redes/)
+[Laboratórios de redes no Windows](../laboratorios-de-redes/)
+
+[← Voltar para Windows](../) · [Sistemas Operacionais](../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial) · [↑ Topo](#active-directory-e-windows--prática-de-suporte)

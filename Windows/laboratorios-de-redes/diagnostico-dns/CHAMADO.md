@@ -1,6 +1,6 @@
 # Registro de atendimento — falha de DNS
 
-[← Passo a passo e evidências](README.md) · [Todos os laboratórios](../../../README.md)
+[← Voltar para Diagnóstico de DNS](README.md) · [Windows](../../) · [Sistemas Operacionais](../../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
 
 **Registro didático de um incidente provocado no laboratório.** Não representa atendimento profissional nem chamado aberto em uma ferramenta ITSM.
 
@@ -36,3 +36,9 @@
 Após a correção, o ping teve quatro respostas e nenhuma perda; o nslookup retornou WIN-8AGKJPGKIM3.jdl-lab-test.local com IP 192.168.50.10.
 
 O aviso inicial de timeout e a identificação UnKnown já existiam antes da simulação e permaneceram. A causa não foi comprovada. A diferença entre o sufixo DNS do cliente e o nome consultado também está registrada nas [observações do laboratório](README.md#observacoes). Não houve validação de aplicações ou autenticação.
+
+---
+
+[Passo a passo e evidências](README.md)
+
+[← Voltar para Diagnóstico de DNS](README.md) · [Windows](../../) · [Sistemas Operacionais](../../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial) · [↑ Topo](#registro-de-atendimento--falha-de-dns)

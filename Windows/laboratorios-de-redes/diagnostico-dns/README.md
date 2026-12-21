@@ -1,6 +1,8 @@
 # Diagnóstico de falha de DNS no Windows
 
-[← Sistemas operacionais](../../../README.md) · [Active Directory](../../active-directory/README.md) · [← Voltar ao Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
+[← Voltar para Windows](../../) · [Sistemas Operacionais](../../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
+
+[Active Directory](../../active-directory/)
 
 **Conectividade por IP preservada, consulta DNS sem resposta e correção no cliente.**
 
@@ -174,4 +176,6 @@ O [registro de atendimento simulado](CHAMADO.md) reúne sintoma, diagnóstico, a
 
 ---
 
-[← Voltar a Windows](../../) · [Laboratório de Active Directory](../../active-directory/README.md) · [← Voltar ao Perfil de Jardel Luiz](https://github.com/jardelluizoficial)
+[Registro do atendimento](CHAMADO.md) · [Active Directory](../../active-directory/)
+
+[← Voltar para Windows](../../) · [Sistemas Operacionais](../../../) · [Perfil de Jardel Luiz](https://github.com/jardelluizoficial) · [↑ Topo](#diagnóstico-de-falha-de-dns-no-windows)
